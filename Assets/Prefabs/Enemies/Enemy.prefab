@@ -153,8 +153,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d910a3bcf1df3aa4aa2bf6be5e1cc1de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TempEnemyScript
-  maxHealth: 30
+  maxHealth: 1
   moveSpeed: 3
+  detectionRange: 8
   knockbackForce: 10
 --- !u!50 &-2605731710388852834
 Rigidbody2D:

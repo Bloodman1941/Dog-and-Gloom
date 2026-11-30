@@ -24,27 +24,51 @@ public class RoomFirstDungeonGenerator : SimpleRandomWalkDungeonGenerator
     private GameObject currentPlayer;
     private GameObject currentExitTrigger;
 
+    private int lastPlayerRoomIndex;
+    private int lastExitRoomIndex;
+
     protected override void RunProceduralGeneration()
     {
         CreateRooms();
     }
 
-    private void CreateRooms()
+    public void GenerateDungeon()
     {
-        var roomsList = ProceduralGenerationAlgorithms.BinarySpacePartitioning(new BoundsInt((Vector3Int)startPosition, new Vector3Int(dungeonWidth, dungeonHeight, 0)), minRoomWidth, minRoomHeight);
-
-        HashSet<Vector2Int> floor = new HashSet<Vector2Int>();
-
-        if (randomWalkRooms)
+        if (DungeonMaster.Instance != null && DungeonMaster.Instance.IsSaveRoomFloor(DungeonMaster.Instance.GetCurrentLevel()))
         {
-            floor = CreateRoomsRandomly(roomsList);
+            DungeonMaster.Instance.LoadSaveRoomScene();
+            return;
         }
         else
         {
-            floor = CreateSimpleRooms(roomsList);
+            CreateRooms();
         }
+    }
 
-        // Clean up the dungeon by removing isolated floor tiles
+    public void OnPlayerReachedExit()
+    {
+        if (DungeonMaster.Instance != null)
+        {
+            DungeonMaster.Instance.AdvanceToNextFloor(this);
+        }
+        else
+        {
+            GenerateDungeon();
+        }
+    }
+
+    private void CreateRooms()
+    {
+        var roomsList = ProceduralGenerationAlgorithms.BinarySpacePartitioning(
+            new BoundsInt((Vector3Int)startPosition, new Vector3Int(dungeonWidth, dungeonHeight, 0)),
+            minRoomWidth,
+            minRoomHeight
+        );
+
+        HashSet<Vector2Int> floor = randomWalkRooms
+            ? CreateRoomsRandomly(roomsList)
+            : CreateSimpleRooms(roomsList);
+
         floor = CleanUpDungeon(floor);
 
         List<Vector2Int> roomCenters = new List<Vector2Int>();
@@ -57,8 +81,6 @@ public class RoomFirstDungeonGenerator : SimpleRandomWalkDungeonGenerator
 
         HashSet<Vector2Int> corridors = ConnectRooms(roomCenters);
         floor.UnionWith(corridors);
-
-        // Clean up the dungeon again after adding corridors
         floor = CleanUpDungeon(floor);
 
         tilemapVisualizer.Clear();
@@ -66,6 +88,7 @@ public class RoomFirstDungeonGenerator : SimpleRandomWalkDungeonGenerator
         WallGenerator.CreateWalls(floor, tilemapVisualizer);
 
         SpawnPlayerAndExit(roomsList, floor);
+        SpawnEnemiesInRooms(roomsList, floor, lastPlayerRoomIndex, lastExitRoomIndex);
     }
 
     private HashSet<Vector2Int> CleanUpDungeon(HashSet<Vector2Int> floorPositions)
@@ -121,6 +144,9 @@ public class RoomFirstDungeonGenerator : SimpleRandomWalkDungeonGenerator
         BoundsInt exitRoom = roomsList[exitRoomIndex];
         Vector2Int exitSpawnPos = GetValidFloorInRoom(exitRoom, floorPositions);
 
+        lastPlayerRoomIndex = playerRoomIndex;
+        lastExitRoomIndex = exitRoomIndex;
+
         if (playerPrefab != null)
         {
             currentPlayer = Instantiate(playerPrefab, new Vector3(playerSpawnPos.x, playerSpawnPos.y, 0), Quaternion.identity);
@@ -151,6 +177,47 @@ public class RoomFirstDungeonGenerator : SimpleRandomWalkDungeonGenerator
 
         DungeonExit exitScript = currentExitTrigger.AddComponent<DungeonExit>();
         exitScript.Initialized(this);
+    }
+
+    private void SpawnEnemiesInRooms(List<BoundsInt> roomList, HashSet<Vector2Int> floorPositions, int playerRoomIndex, int exitRoomIndex)
+    {
+        if (DungeonMaster.Instance == null)
+        {
+            Debug.LogWarning("DungeonMaster instance not found. Cannot spawn enemies.");
+            return;
+        }
+
+        DungeonMaster.Instance.ClearEnemies();
+        int enemiesToSpawn = DungeonMaster.Instance.GetTargetEnemyCount();
+
+        List<int> eligibleRoomIndicies = new List<int>();
+        for (int i = 0; i < roomList.Count; i++)
+        {
+            if (i != playerRoomIndex && i != exitRoomIndex)
+            {
+                eligibleRoomIndicies.Add(i);
+            }
+        }
+
+        if (eligibleRoomIndicies.Count == 0)
+        {
+            Debug.LogWarning("No eligible rooms to spawn enemies.");
+            return;
+        }
+
+        for (int i = 0; i < enemiesToSpawn; i++)
+        {
+            int randomRoomIndex = eligibleRoomIndicies[Random.Range(0, eligibleRoomIndicies.Count)];
+            BoundsInt roomBounds = roomList[randomRoomIndex];
+            Vector2Int spawnTile = GetValidFloorInRoom(roomBounds, floorPositions);
+            GameObject enemyPrefab = DungeonMaster.Instance.GetEnemyPrefabForLevel(DungeonMaster.Instance.GetCurrentLevel());
+            if (enemyPrefab != null)
+            {
+                GameObject enemyInstance = Instantiate(enemyPrefab, new Vector3(spawnTile.x, spawnTile.y, 0), Quaternion.identity);
+                DungeonMaster.Instance.ConfigureEnemyStats(enemyInstance);
+                DungeonMaster.Instance.RegisterEnemy(enemyInstance);
+            }
+        }
     }
 
     private Vector2Int GetValidFloorInRoom(BoundsInt roomBounds, HashSet<Vector2Int> floorPositions)

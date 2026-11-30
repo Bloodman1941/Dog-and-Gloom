@@ -4,14 +4,14 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     [Header("Enemy Stats")]
-    public int maxHealth = 3;
+    public int maxHealth = 1;
     private int currentHealth;
 
-    [Header("Movement & Knockback")]
+    [Header("Aggro & Movement")]
     public float moveSpeed = 3f;
-    public float knockbackForce = 25f; // How hard the enemy gets pushed back
+    public float detectionRange = 8f;
+    public float knockbackForce = 25f;
     private bool isKnockedBack = false;
-    private Vector2 knockbackVelocity;
 
     [Header("References")]
     private Transform playerTransform;
@@ -19,18 +19,24 @@ public class EnemyController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color originalColor;
 
-    void Start()
+    private void Awake()
     {
-        currentHealth = maxHealth;
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-
         if (spriteRenderer != null)
         {
             originalColor = spriteRenderer.color;
         }
+    }
 
-        // Find the player automatically in the scene by tag
+    private void Start()
+    {
+        currentHealth = maxHealth;
+        FindPlayer();
+    }
+
+    private void FindPlayer()
+    {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
@@ -38,35 +44,43 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
-        // Don't chase while undergoing knockback momentum
         if (isKnockedBack) return;
 
-        // If the player exists, move towards them
-        if (playerTransform != null)
+        if (playerTransform == null)
         {
-            Vector2 direction = (playerTransform.position - transform.position).normalized;
-            Vector2 newPosition = rb.position + direction * moveSpeed * Time.fixedDeltaTime;
-            rb.MovePosition(newPosition);
-
-            // Flip the sprite based on movement direction
-            if (direction.x > 0)
-                transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-            else if (direction.x < 0)
-                transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+            FindPlayer();
+            if (playerTransform == null) return;
         }
+
+        float distanceToPlayer = Vector2.Distance(transform.position, playerTransform.position);
+        if (distanceToPlayer > detectionRange)
+        {
+            if (rb != null && rb.bodyType == RigidbodyType2D.Dynamic)
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
+            return;
+        }
+
+        Vector2 direction = (playerTransform.position - transform.position).normalized;
+        Vector2 newPosition = rb.position + direction * moveSpeed * Time.fixedDeltaTime;
+        rb.MovePosition(newPosition);
+
+        if (direction.x > 0.01f)
+            transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+        else if (direction.x < -0.01f)
+            transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
     }
 
-    // Called by the weapon script when hit
     public void TakeDamage(int damageAmount, Vector2 hitSourcePosition)
     {
         currentHealth -= damageAmount;
-        Debug.Log("Enemy took damage! Current health: " + currentHealth);
-
-        // Trigger visual flash and knockback
-        StartCoroutine(HitFlashRoutine());
-        ApplyKnockback(hitSourcePosition);
+        if (spriteRenderer != null)
+        {
+            StartCoroutine(HitFlashRoutine());
+        }
 
         if (currentHealth <= 0)
         {
@@ -74,56 +88,28 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    void ApplyKnockback(Vector2 hitSourcePosition)
+    private IEnumerator HitFlashRoutine()
     {
-        // Calculate direction pushing away from the weapon
-        Vector2 knockbackDir = ((Vector2)transform.position - hitSourcePosition).normalized;
+        Color brightColor = originalColor * 3.0f;
+        brightColor.a = originalColor.a;
+        spriteRenderer.color = brightColor;
 
-        // Set the knockback velocity magnitude
-        knockbackVelocity = knockbackDir * knockbackForce;
+        yield return new WaitForSeconds(0.1f);
 
-        // Start the routine to hold the knockback state briefly
-        Vector2 direction = (playerTransform.position - transform.position).normalized;
-        Vector2 newPosition = rb.position + -direction * (5f)*moveSpeed * Time.fixedDeltaTime;
-        rb.MovePosition(newPosition);
-        StartCoroutine(KnockbackRoutine());
-    }
-
-    IEnumerator KnockbackRoutine()
-    {
-        isKnockedBack = true;
-
-        // How long the enemy is stunned and sliding backward (tweak this if needed)
-        yield return new WaitForSeconds(0.18f);
-
-        // Clear knockback velocity so they don't slide forever
-        rb.linearVelocity = Vector2.zero; // Use rb.velocity if on Unity 2022 or older
-        isKnockedBack = false;
-    }
-
-    IEnumerator HitFlashRoutine()
-    {
         if (spriteRenderer != null)
         {
-            // Multiply the original color by a brightness factor (e.g., 2.5 makes it 250% brighter)
-            // If you want it extremely bright/glowing, try 3.0 or 4.0
-            Color brightColor = originalColor * 3.0f;
-
-            // Keep the alpha (transparency) the same as original so it doesn't become opaque weirdly
-            brightColor.a = originalColor.a;
-
-            spriteRenderer.color = brightColor;
-
-            yield return new WaitForSeconds(0.15f); // Duration of the flash
-
-            // Return to original color
             spriteRenderer.color = originalColor;
         }
     }
 
-    void Die()
+    private void Die()
     {
-        Debug.Log("Enemy died!");
         Destroy(gameObject);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
     }
 }
