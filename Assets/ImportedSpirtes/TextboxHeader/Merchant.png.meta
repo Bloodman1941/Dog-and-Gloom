@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 76f37b18dfd609b4592f47f939b23987
+guid: 37540e4d81da9c649b8ae9bccbac8d20
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7490048073476171141
-    second: makebead-22x22@4x_0
+      213: -3456532010920386237
+    second: Merchant_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,11 +98,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: makebead-22x22@4x_0
+      name: Merchant_0
       rect:
         serializedVersion: 2
         x: 11
@@ -117,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b7a9add06f00e0890800000000000000
-      internalID: -7490048073476171141
+      spriteID: 341e256137ee700d0800000000000000
+      internalID: -3456532010920386237
       vertices: []
       indices: 
       edges: []
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      makebead-22x22@4x_0: -7490048073476171141
+      Merchant_0: -3456532010920386237
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

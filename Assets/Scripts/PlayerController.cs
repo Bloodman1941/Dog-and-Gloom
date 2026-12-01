@@ -173,7 +173,7 @@ public class PlayerController : MonoBehaviour
     void CheckDoubleTap(string testKey, Vector2 dir)
     {
         bool isLastDirection = testKey == lastDirection;
-        UnityEngine.Debug.Log(isLastDirection + " and "+Input.GetKeyDown(KeyCode.E));
+        //UnityEngine.Debug.Log(isLastDirection + " and "+Input.GetKeyDown(KeyCode.E));
         if ((isLastDirection) && Input.GetKeyDown(KeyCode.E))
         {
 

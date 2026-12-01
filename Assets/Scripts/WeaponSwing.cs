@@ -319,7 +319,7 @@ void PlaySlashAnimation(){
 
     private IEnumerator NormalAttack()
     {
-        UnityEngine.Debug.Log("Normal Attack!");
+        //UnityEngine.Debug.Log("Normal Attack!");
         isSwinging = true;
         enableTrail = true;
         //mouseDown = true;

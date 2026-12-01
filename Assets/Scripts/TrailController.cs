@@ -18,7 +18,7 @@ public class TrailController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UnityEngine.Debug.Log("Reference is: "+weapon.enableTrail);
+        //UnityEngine.Debug.Log("Reference is: "+weapon.enableTrail);
 
         if (weapon.enableTrail)
         {
