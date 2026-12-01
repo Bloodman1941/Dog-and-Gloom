@@ -102,7 +102,7 @@ public class PlayerController : MonoBehaviour
         if (stateInfo.IsName("SpecialAttack")) return;
 
         // Move the player normally via physics
-        rb.MovePosition(rb.position + movement * moveSpeed * Time.fixedDeltaTime);
+        rb.linearVelocity = movement * moveSpeed;
     }
 
     void PerformDodge()

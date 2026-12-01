@@ -288,8 +288,6 @@ MonoBehaviour:
   playerTransform: {fileID: 403149073055993636}
   rotationIntensity: 90
   pushSword: 0.4
-  circleRadiusX: 1.5
-  circleRadiusY: 1.5
   stepDistance: -0.7
   swingAngle: 180
   swingDuration: 0.35
@@ -298,6 +296,10 @@ MonoBehaviour:
   setAngleOffset: 180
   swordGravityStart: 0.1
   swordGravitySpeed: 0.1
+  hitRadius: 0.85
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!58 &3692905772051132477
 CircleCollider2D:
   m_ObjectHideFlags: 0

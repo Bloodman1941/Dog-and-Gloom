@@ -41,7 +41,11 @@ public class DungeonExit : MonoBehaviour
 
         if (dungeonGenerator != null)
         {
-            dungeonGenerator.GenerateDungeon();
+            dungeonGenerator.OnPlayerReachedExit();
+        }
+        else if (DungeonMaster.Instance != null)
+        {
+            DungeonMaster.Instance.AdvanceToNextFloor();
         }
 
         if (fadeGroup != null)
