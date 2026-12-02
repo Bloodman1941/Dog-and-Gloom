@@ -15,7 +15,7 @@ public class CameraFollowPlayer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = new Vector3(player.position.x, 0, -10); // Camera follows the player but 6 to the right
+        transform.position = new Vector3(player.position.x, player.position.y, -10); // Camera follows the player but 6 to the right
         //transform.position = new Vector3(player.position.x + 6, 0, -10); // Camera follows the player but 6 to the right
     }
 }

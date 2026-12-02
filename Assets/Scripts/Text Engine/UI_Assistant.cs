@@ -83,9 +83,12 @@ public class UI_Assistant : MonoBehaviour
     }
 
     private Sprite findPortrait(string line, string spriteName) {
+        portrait.fillAmount = 0.726f;
         if (line[0] == '#') {
+            portrait.fillAmount = 0.86f;
             return playerPortrait;
         } else if (line[0] == '@') {
+            portrait.fillAmount = 1f;
             return gloomPortrait;
         }
         else {

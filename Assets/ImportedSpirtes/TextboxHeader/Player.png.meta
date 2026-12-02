@@ -196,10 +196,10 @@ TextureImporter:
       name: Player_0
       rect:
         serializedVersion: 2
-        x: 164
-        y: 4154
-        width: 365
-        height: 344
+        x: 86
+        y: 4143
+        width: 537
+        height: 361
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

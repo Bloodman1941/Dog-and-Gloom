@@ -7,8 +7,10 @@ public class NPC_Speak : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform playerTransform;
-    [SerializeField] private NpcDialogueData dialogueData;
-    [SerializeField] private UI_Assistant dialogueTrigger;
+    //[SerializeField] private NpcDialogueData dialogueData;
+    //[SerializeField] private UI_Assistant dialogueTrigger;
+    private NpcDialogueData dialogueData;
+    private UI_Assistant dialogueTrigger;
     [SerializeField] private SpriteRenderer npcRenderer;
 
     [Header("Interaction Settings")]
@@ -21,6 +23,14 @@ public class NPC_Speak : MonoBehaviour
     private Color originalColor;
     private bool isHovered;
 
+    private void Start()
+    {
+        GameObject DataTag = GameObject.FindWithTag("NpcDialogueData");
+        GameObject UITag = GameObject.FindWithTag("UI_Assistant");
+
+        dialogueData = DataTag.GetComponent<NpcDialogueData>();
+        dialogueTrigger = UITag.GetComponent<UI_Assistant>();
+    }
     private void Awake()
     {
         if (dialogueData == null)
