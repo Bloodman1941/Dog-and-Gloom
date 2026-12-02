@@ -16,7 +16,12 @@ public class CameraFollowPlayer : MonoBehaviour
             return;
         }
 
-        // Lock camera to player position, keeping Z at -10
-        transform.position = new Vector3(player.position.x, player.position.y, -10f);
+    
+
+    // Update is called once per frame
+    void Update()
+    {
+        transform.position = new Vector3(player.position.x, player.position.y, -10); // Camera follows the player but 6 to the right
+        //transform.position = new Vector3(player.position.x + 6, 0, -10); // Camera follows the player but 6 to the right
     }
 }

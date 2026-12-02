@@ -54,7 +54,7 @@ public class SwordFX_Controller : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        UnityEngine.Debug.Log(gameObject.name.ToLower());
+        //UnityEngine.Debug.Log(gameObject.name.ToLower());
         moveForward(gameObject.name.ToLower());
     }
 }

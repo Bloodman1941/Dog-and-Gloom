@@ -173,11 +173,24 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_0
+      name: PlayerDog_0
       rect:
         serializedVersion: 2
         x: 0
@@ -190,16 +203,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8edb2bb684b59f730800000000000000
-      internalID: 4033355307889638888
+      spriteID: d0e20081caa8291428777c693123e67f
+      internalID: 629342580
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_1
+      name: PlayerDog_1
       rect:
         serializedVersion: 2
         x: 128
@@ -212,16 +225,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a29f20cadc8b451a0800000000000000
-      internalID: -6821624342065776342
+      spriteID: 84038c0f71793da4ea20d4a2fad1649e
+      internalID: 1081558
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_2
+      name: PlayerDog_2
       rect:
         serializedVersion: 2
         x: 256
@@ -234,16 +247,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 78e2a644e82185710800000000000000
-      internalID: 1682114863065345671
+      spriteID: 038cf55f287e1f54d919d295519dc3d8
+      internalID: 1926089598
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_3
+      name: PlayerDog_3
       rect:
         serializedVersion: 2
         x: 384
@@ -256,16 +269,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 11dc952a6a96ca060800000000000000
-      internalID: 6966058888044596497
+      spriteID: 7ef0845038a97514f87a9aedf7ffdca4
+      internalID: 558021396
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_4
+      name: PlayerDog_4
       rect:
         serializedVersion: 2
         x: 0
@@ -278,16 +291,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 177f92adde8b552f0800000000000000
-      internalID: -984677611803641999
+      spriteID: f3be3ab349815f042b900847ee085b14
+      internalID: 1412153435
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_5
+      name: PlayerDog_5
       rect:
         serializedVersion: 2
         x: 128
@@ -300,16 +313,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 15d89e227e6021990800000000000000
-      internalID: -7416858046532842159
+      spriteID: 5e39770a825e1fc4da82823f6a3c140f
+      internalID: 853218270
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_6
+      name: PlayerDog_6
       rect:
         serializedVersion: 2
         x: 256
@@ -322,16 +335,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7ba8d376b6fa276e0800000000000000
-      internalID: -1841216421812663625
+      spriteID: 2fea332f0b1deea44bba89ae441bc97a
+      internalID: 852118538
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_7
+      name: PlayerDog_7
       rect:
         serializedVersion: 2
         x: 384
@@ -344,16 +357,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 314fdf9cb42c30c20800000000000000
-      internalID: 3171592193366160403
+      spriteID: 0706ebc2348b88d498f8f9d5a28d96f6
+      internalID: 482715628
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_8
+      name: PlayerDog_8
       rect:
         serializedVersion: 2
         x: 0
@@ -366,16 +379,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5e0899cac09e14510800000000000000
-      internalID: 1531761588927299813
+      spriteID: addc1ddf120dabb4fa407385ffc55c69
+      internalID: 2133840807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_9
+      name: PlayerDog_9
       rect:
         serializedVersion: 2
         x: 128
@@ -388,16 +401,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 12c9a8893d1ded4d0800000000000000
-      internalID: -3107815986111538143
+      spriteID: a5e0565cad2ef5440b5990e6d6b974f7
+      internalID: -1692436651
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_10
+      name: PlayerDog_10
       rect:
         serializedVersion: 2
         x: 256
@@ -410,16 +423,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 99beac52f2c7d3e60800000000000000
-      internalID: 7943641859690785689
+      spriteID: db71e6af756010944ae3bf7e95653178
+      internalID: 1333956979
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_11
+      name: PlayerDog_11
       rect:
         serializedVersion: 2
         x: 384
@@ -432,16 +445,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f8db31629a73a5610800000000000000
-      internalID: 1610661016366202255
+      spriteID: 084b01e35abfbb742832e24aeedac77c
+      internalID: 1168030953
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_12
+      name: PlayerDog_12
       rect:
         serializedVersion: 2
         x: 0
@@ -454,16 +467,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b70968e4957fa5370800000000000000
-      internalID: 8312228025207263355
+      spriteID: 45f0adfd26348c54d8133a768266afcb
+      internalID: 2082773167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_13
+      name: PlayerDog_13
       rect:
         serializedVersion: 2
         x: 128
@@ -476,16 +489,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a5c94a39061c29770800000000000000
-      internalID: 8616161657651240026
+      spriteID: abb60a0f57943c4468b7ae615a586ce5
+      internalID: -1495002468
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_14
+      name: PlayerDog_14
       rect:
         serializedVersion: 2
         x: 256
@@ -498,16 +511,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1fa28d32df2dc3310800000000000000
-      internalID: 1386214769993198321
+      spriteID: 9fbff64e248d1c2458a2fb988f5334f7
+      internalID: -280337442
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_15
+      name: PlayerDog_15
       rect:
         serializedVersion: 2
         x: 384
@@ -520,16 +533,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: dd2d63eac2c33fed0800000000000000
-      internalID: -2381493615349804323
+      spriteID: 3947672ed87a7c94988c7339a91ff574
+      internalID: -1025637531
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_16
+      name: PlayerDog_16
       rect:
         serializedVersion: 2
         x: 0
@@ -542,16 +555,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3c816bc281dd71680800000000000000
-      internalID: -8784309452263778109
+      spriteID: 72cec9327cf9af2418f2cc827ce2f7da
+      internalID: 1617641454
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_17
+      name: PlayerDog_17
       rect:
         serializedVersion: 2
         x: 128
@@ -564,16 +577,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b7428376def8cce00800000000000000
-      internalID: 1066385461581718651
+      spriteID: 21ca9c690b22c9045a4f838e5957d497
+      internalID: 1717520606
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_18
+      name: PlayerDog_18
       rect:
         serializedVersion: 2
         x: 0
@@ -586,16 +599,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a1e48be9e4e6af810800000000000000
-      internalID: 1799872285037317658
+      spriteID: 3fd82935122abd14f8e39f1bca7385ba
+      internalID: 1965322257
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_19
+      name: PlayerDog_19
       rect:
         serializedVersion: 2
         x: 128
@@ -608,16 +621,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c7f6156e6e9596760800000000000000
-      internalID: 7451585906702643068
+      spriteID: fae34461cdb6bf14b93ac7b59c7279d9
+      internalID: 107694657
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_20
+      name: PlayerDog_20
       rect:
         serializedVersion: 2
         x: 0
@@ -630,16 +643,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cbc8d5b33c2c1a660800000000000000
-      internalID: 7395406206889462972
+      spriteID: 2d7b78dfe00a8c541a01f4a1c0a79894
+      internalID: -855106563
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_21
+      name: PlayerDog_21
       rect:
         serializedVersion: 2
         x: 128
@@ -652,16 +665,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7407919720c2821e0800000000000000
-      internalID: -2222478026974072761
+      spriteID: 00275c41da1d5d84b988c3091324fb3d
+      internalID: 1720422043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_22
+      name: PlayerDog_22
       rect:
         serializedVersion: 2
         x: 256
@@ -674,16 +687,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fedf0f1c1eec667b0800000000000000
-      internalID: -5231266448127492625
+      spriteID: 49bdc73a29b47404eb5586ac5bbcc7dd
+      internalID: -36805739
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_23
+      name: PlayerDog_23
       rect:
         serializedVersion: 2
         x: 0
@@ -696,16 +709,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 0411946a7e0208ec0800000000000000
-      internalID: -3566814725578092224
+      spriteID: 8e29bd0a8f049574b8570a9328ba98da
+      internalID: -240581443
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_24
+      name: PlayerDog_24
       rect:
         serializedVersion: 2
         x: 128
@@ -718,16 +731,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 389f5f050d2b07110800000000000000
-      internalID: 1256700903817607555
+      spriteID: 6fb253a0ddbee3f4f897a74772935aa4
+      internalID: -504185713
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pixil-frame-0 (6)_25
+      name: PlayerDog_25
       rect:
         serializedVersion: 2
         x: 256
@@ -740,10 +753,10 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5c040c4e1df28d4b0800000000000000
-      internalID: -5415525973380546363
+      spriteID: 9801b758d8b900144a113eb433edf80f
+      internalID: 855820607
       vertices: []
       indices: 
       edges: []
@@ -764,32 +777,32 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":8.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      pixil-frame-0 (6)_0: 4033355307889638888
-      pixil-frame-0 (6)_1: -6821624342065776342
-      pixil-frame-0 (6)_10: 7943641859690785689
-      pixil-frame-0 (6)_11: 1610661016366202255
-      pixil-frame-0 (6)_12: 8312228025207263355
-      pixil-frame-0 (6)_13: 8616161657651240026
-      pixil-frame-0 (6)_14: 1386214769993198321
-      pixil-frame-0 (6)_15: -2381493615349804323
-      pixil-frame-0 (6)_16: -8784309452263778109
-      pixil-frame-0 (6)_17: 1066385461581718651
-      pixil-frame-0 (6)_18: 1799872285037317658
-      pixil-frame-0 (6)_19: 7451585906702643068
-      pixil-frame-0 (6)_2: 1682114863065345671
-      pixil-frame-0 (6)_20: 7395406206889462972
-      pixil-frame-0 (6)_21: -2222478026974072761
-      pixil-frame-0 (6)_22: -5231266448127492625
-      pixil-frame-0 (6)_23: -3566814725578092224
-      pixil-frame-0 (6)_24: 1256700903817607555
-      pixil-frame-0 (6)_25: -5415525973380546363
-      pixil-frame-0 (6)_3: 6966058888044596497
-      pixil-frame-0 (6)_4: -984677611803641999
-      pixil-frame-0 (6)_5: -7416858046532842159
-      pixil-frame-0 (6)_6: -1841216421812663625
-      pixil-frame-0 (6)_7: 3171592193366160403
-      pixil-frame-0 (6)_8: 1531761588927299813
-      pixil-frame-0 (6)_9: -3107815986111538143
+      PlayerDog_0: 629342580
+      PlayerDog_1: 1081558
+      PlayerDog_10: 1333956979
+      PlayerDog_11: 1168030953
+      PlayerDog_12: 2082773167
+      PlayerDog_13: -1495002468
+      PlayerDog_14: -280337442
+      PlayerDog_15: -1025637531
+      PlayerDog_16: 1617641454
+      PlayerDog_17: 1717520606
+      PlayerDog_18: 1965322257
+      PlayerDog_19: 107694657
+      PlayerDog_2: 1926089598
+      PlayerDog_20: -855106563
+      PlayerDog_21: 1720422043
+      PlayerDog_22: -36805739
+      PlayerDog_23: -240581443
+      PlayerDog_24: -504185713
+      PlayerDog_25: 855820607
+      PlayerDog_3: 558021396
+      PlayerDog_4: 1412153435
+      PlayerDog_5: 853218270
+      PlayerDog_6: 852118538
+      PlayerDog_7: 482715628
+      PlayerDog_8: 2133840807
+      PlayerDog_9: -1692436651
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

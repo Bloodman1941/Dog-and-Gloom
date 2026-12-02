@@ -157,4 +157,20 @@ public class PlayerController : MonoBehaviour
         animator.SetTrigger("Attack");
 
     }
+
+    void CheckDoubleTap(string testKey, Vector2 dir)
+    {
+        bool isLastDirection = testKey == lastDirection;
+        //UnityEngine.Debug.Log(isLastDirection + " and "+Input.GetKeyDown(KeyCode.E));
+        if ((isLastDirection) && Input.GetKeyDown(KeyCode.E))
+        {
+
+            // If key is pressed twice within threshold time
+            rb.MovePosition(rb.position + dir * 1.2f);
+        }
+    }
+
+
+
+
 }

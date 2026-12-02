@@ -23,7 +23,9 @@ public class TrailController : MonoBehaviour
 
     void Update()
     {
-        if (weapon != null)
+        //UnityEngine.Debug.Log("Reference is: "+weapon.enableTrail);
+
+        if (weapon.enableTrail)
         {
             trailRenderer.enabled = weapon.enableTrail;
         }

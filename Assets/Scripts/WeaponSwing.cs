@@ -200,6 +200,7 @@ public class WeaponSwing : MonoBehaviour
 
     private IEnumerator NormalAttack()
     {
+        //UnityEngine.Debug.Log("Normal Attack!");
         isSwinging = true;
         enableTrail = true;
         PlaySlashAnimation();
