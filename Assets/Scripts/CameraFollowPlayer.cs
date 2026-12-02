@@ -2,13 +2,19 @@ using UnityEngine;
 
 public class CameraFollowPlayer : MonoBehaviour
 {
-    //public Sprite Player;
     public Transform player;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void LateUpdate()
     {
-    }
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+                player = playerObj.transform;
+            }
+            return;
+        }
 
     
 

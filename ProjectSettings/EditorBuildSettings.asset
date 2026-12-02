@@ -5,8 +5,17 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: ffa8a4dcf74e26245ab5c1c1b13ebc8d
+  - enabled: 1
+    path: Assets/Scenes/Dungeon.unity
+    guid: 038dde90b159c8b488b7914bd2d265ba
+  - enabled: 1
+    path: Assets/Scenes/SaveRoom.unity
+    guid: ac2f77ec27c10cd44a42af8b3ee1b8f2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
